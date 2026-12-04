@@ -34,6 +34,7 @@ const activitySections = [
   {id:'clients',label:'לקוחות',description:'הכסף לפי לקוח',icon:UserRound},
   {id:'retainers',label:'ריטיינרים',description:'הכנסות חודשיות',icon:Repeat2},
   {id:'recurring',label:'קבועות',description:'חיובים שחוזרים',icon:RefreshCw},
+  {id:'documents',label:'חשבוניות וקבלות',description:'מסמכים והתאמות לתשלום',icon:ReceiptText},
 ] as const;
 export default function FinancePage() {
   const [params,setParams] = useSearchParams();

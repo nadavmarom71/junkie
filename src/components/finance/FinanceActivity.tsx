@@ -12,9 +12,10 @@ import { FinanceDataIcon, financeVisual } from './FinanceVisuals';
 import FinanceCategoryDonut from './FinanceCategoryDonut';
 import { TransactionReview } from './FinanceConnections';
 import FinanceDateFilter from './FinanceDateFilter';
+import FinanceDocuments from './FinanceDocuments';
 import type { FinanceRange } from '@/lib/financeDateRanges';
 
-const sections = ['activity','collections','clients','retainers','recurring'] as const;
+const sections = ['activity','collections','clients','retainers','recurring','documents'] as const;
 type Section = typeof sections[number];
 type Scope = 'business' | 'personal';
 type ActivityType = 'all' | 'income' | 'received' | 'expense' | 'collection';
@@ -85,6 +86,7 @@ export default function FinanceActivity({initialSection = 'activity'}: {initialS
   if (section === 'clients') return <section className="fn-page"><FinanceClients/></section>;
   if (section === 'retainers') return <section className="fn-page"><FinanceRetainers/></section>;
   if (section === 'recurring') return <section className="fn-page"><FinanceRecurring/></section>;
+  if (section === 'documents') return <FinanceDocuments/>;
 
   return <section className="fn-page fn-page-activity">
     <div className="fn-section-head fn-page-head fn-activity-heading"><div><span className="fn-page-kicker">הכסף שנכנס והכסף שיוצא</span><h1>העסק והיום־יום</h1><p className="fn-muted">בוחרים עסקי או אישי, ורואים רק את מה שרלוונטי.</p></div><div className="fn-scope-switch fn-expense-switch fn-main-scope-switch" role="group" aria-label="בחירת פעילות עסקית או אישית"><button aria-pressed={scope === 'business'} onClick={() => setScope('business')}>עסקי</button><button aria-pressed={scope === 'personal'} onClick={() => setScope('personal')}>אישי</button></div></div>
