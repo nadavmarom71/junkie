@@ -22,7 +22,7 @@ type Briefing = {
 type Payment = { id: string; date: string; amount: number; currency: string; merchant: string | null; account: string | null; originalAmount: { amount: number; currency: string } | null };
 type EmailDoc = { id: string; direction: 'issued' | 'received'; vendor: string; subject: string; documentNumber: string | null; amount: number | null; currency: string | null; documentDate: string | null; cardLast4: string | null; status: string; url: string; payments: Payment[]; candidates?: Payment[]; duplicateOf: string | null };
 
-const VERDICT = { green: ['בתזרים תקין', 'גם בלי הכנסות חדשות, 90 הימים הקרובים מכוסים.'], amber: ['תקין לחודש, לא ל־3 חודשים', 'בלי הכנסות חדשות הכסף נגמר תוך 90 יום. הגבייה הפתוחה היא מה שמחזיק את התמונה.'], red: ['לא בתזרים נכון', 'בלי הכנסות חדשות יש חוסר כבר בחודש הקרוב.'], unknown: ['תמונה חלקית', 'חסרים נתונים כדי לקבוע.'] } as const;
+const VERDICT = { green: ['בתזרים תקין', 'גם בלי הכנסות חדשות, 90 הימים הקרובים מכוסים עם מרווח.'], amber: ['תקין לחודש, לא ל־3 חודשים', 'בלי הכנסות חדשות, תוך 90 יום כמעט לא נשאר כסף. הגבייה הפתוחה היא מה שמחזיק את התמונה.'], red: ['לא בתזרים נכון', 'בלי הכנסות חדשות יש חוסר כבר בחודש הקרוב.'], unknown: ['תמונה חלקית', 'חסרים נתונים כדי לקבוע.'] } as const;
 const GOAL = { on_track: 'בקצב', close: 'קרוב לקצב', off_track: 'לא בקצב', unknown: 'לא ידוע' } as Record<string, string>;
 const STATUS: Record<string, string> = { matched: 'הותאם לחיוב', ambiguous: 'כמה חיובים אפשריים', no_bank_row: 'לא נמצא חיוב', needs_amount: 'אין סכום במייל', duplicate: 'כפילות', dismissed: 'לא עסקי', in_junkie: 'רשום בג׳אנקי', missing_in_junkie: 'חסר בג׳אנקי', review: 'לבדיקה' };
 
