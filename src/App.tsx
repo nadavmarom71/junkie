@@ -20,10 +20,12 @@ import ReceiptsInboxPage from '@/pages/ReceiptsInboxPage';
 import AccountsPage from '@/pages/AccountsPage';
 import Onboarding from '@/pages/Onboarding';
 import FinancePage from '@/pages/FinancePage';
+import QuickPicturePage from '@/pages/QuickPicturePage';
 import '@/pages/login.css';
 
 const router = createBrowserRouter([
   { path: '/finance', element: <FinancePage /> },
+  { path: '/quick', element: <QuickPicturePage /> },
   {
     path: '/',
     element: <AppLayout />,
